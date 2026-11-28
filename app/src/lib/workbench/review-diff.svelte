@@ -19,13 +19,13 @@
   .diff { margin-top: 20px; }
   h3, h4, p { margin: 0; }
   .diff-heading { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-  h3 { font-size: 12px; font-weight: 600; } .diff-heading span { font-size: 11px; color: var(--ink-secondary); }
+  h3 { font-size: var(--text-xs); font-weight: 600; } .diff-heading span { font-size: var(--text-xs); color: var(--ink-secondary); }
   .version { border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 12px; }
-  h4 { color: var(--ink-secondary); font-size: 11px; margin-bottom: 8px; }
-  .version p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.6; max-height: 170px; overflow: auto; }
+  h4 { color: var(--ink-secondary); font-size: var(--text-xs); margin-bottom: 8px; }
+  .version p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-sm); line-height: 1.6; max-height: 170px; overflow: auto; }
   .after + .diff-heading { margin-top: 16px; }
   .after { background: var(--accent-soft); border-color: #ccd6bc; }
   .variant-change { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px; }
-  .variant-change p { display: inline-flex; flex-wrap: wrap; gap: 4px; font-size: 12px; overflow-wrap: anywhere; }
-  .inheritance { color: var(--ink-secondary); font-size: 11px; line-height: 1.5; margin-top: 12px; }
+  .variant-change p { display: inline-flex; flex-wrap: wrap; gap: 4px; font-size: var(--text-xs); overflow-wrap: anywhere; }
+  .inheritance { color: var(--ink-secondary); font-size: var(--text-xs); line-height: 1.5; margin-top: 12px; }
 </style>

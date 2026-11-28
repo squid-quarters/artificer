@@ -79,9 +79,10 @@ canvas heading after acceptance. Status/failure/stale messages are announced;
 form controls are labelled; reduced-motion preferences are respected.
 
 Screenshots can be collected with `ARTIFICER_EVIDENCE_DIR`; test fixture folders
-contain no personal card content. Screenshot files stay outside the published
-source tree. Automated checks cover Chromium and Playwright WebKit; the existing screenshots
-are Chromium evidence. Neither is screen-reader certification or full native
+contain no personal card content. Keep generated runtime captures outside the
+published source tree. The [reviewed neutral captures](ui-review.md) document
+the separate read-only inspector. Automated checks cover Chromium and Playwright
+WebKit. Neither is screen-reader certification or full native
 Tauri WKWebView parity. A native build check does not launch the app or establish
 interaction results. Separate native interaction work follows the
 [native test process](native-testing.md), with coordinated foreground ownership

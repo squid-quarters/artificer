@@ -1,6 +1,7 @@
 @import "@fontsource/crimson-text/400.css";
 @import "@fontsource/crimson-text/700.css";
 @import "tailwindcss";
+
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #292d25;
@@ -11,14 +12,32 @@
   --surface: #eef0e8;
   --canvas: #e9ece3;
   --line: #dce0d3;
+  --control-border: #7b856f;
+  --field: #ffffff;
   --accent: #38572c;
+  --accent-hover: #29471f;
   --accent-soft: #eaf0df;
+  --danger: #882e24;
+  --danger-soft: #faeee9;
+  --danger-line: #e5c6bc;
+  --warning: #77501f;
+  --warning-soft: #f4efe3;
+  --focus: #486d32;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-body: 0.875rem;
+  --text-heading: 1.125rem;
+  --radius-control: 6px;
 }
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
+}
+::selection {
+  background: #d2dfbf;
+  color: var(--ink);
 }
 button,
 input,
@@ -28,31 +47,44 @@ select {
 }
 button {
   cursor: pointer;
-  padding: 9px 12px;
-  border: 1px solid #bec6b2;
-  border-radius: 5px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
   background: var(--panel);
   color: var(--ink);
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out;
 }
 button:hover:not(:disabled) {
   background: #e8eddf;
+  border-color: var(--accent);
+}
+button:active:not(:disabled) {
+  background: #dce5d2;
 }
 button:disabled {
   cursor: default;
   color: #73796a;
   background: #eef0e9;
-  border-color: #dce0d3;
+  border-color: var(--line);
 }
 button.primary {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  font-weight: 550;
+  font-weight: 600;
+  min-height: 40px;
 }
 button.primary:hover:not(:disabled) {
-  background: #29471f;
+  background: var(--accent-hover);
+}
+button.primary:active:not(:disabled) {
+  background: #203d18;
 }
 button.primary:disabled {
   background: #e6eade;
@@ -63,48 +95,135 @@ button.quiet {
   background: transparent;
 }
 button.small {
-  padding: 6px 9px;
-  font-size: 11px;
+  min-height: 32px;
+  padding: 5px 9px;
+  font-size: var(--text-xs);
 }
 input,
 textarea,
 select {
+  min-height: 40px;
   padding: 9px 10px;
-  border: 1px solid #bfc7b4;
-  border-radius: 5px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
   color: var(--ink);
-  background: #fff;
+  background: var(--field);
+  caret-color: var(--accent);
+  font-size: var(--text-body);
 }
 input::placeholder,
 textarea::placeholder {
-  color: #73796a;
+  color: var(--ink-secondary);
+  opacity: 1;
 }
 input:disabled,
 textarea:disabled,
 select:disabled {
   background: #f1f3ec;
 }
+input:user-invalid {
+  border-color: var(--danger);
+}
 :focus-visible {
-  outline: 3px solid #486d32;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
+}
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+summary {
+  min-height: 32px;
+  padding-block: 5px;
 }
 .skip-link {
   position: fixed;
   z-index: 10;
   left: 16px;
-  top: -60px;
+  top: -100%;
   padding: 12px 16px;
   background: var(--ink);
   color: white;
   border-radius: 4px;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 .skip-link:focus {
   top: 10px;
 }
+
+/* Shared application chrome; the measured card keeps its own typography. */
+.app-header {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 34px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  font-size: 16px;
+  transform: rotate(-7deg);
+  flex-shrink: 0;
+}
+.app-kind {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.diagnostics-heading {
+  flex-wrap: wrap;
+}
+@media (max-width: 560px) {
+  .app-header {
+    padding-inline: 16px;
+  }
+  .app-kind {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  button,
+  button.primary,
+  button.small,
+  summary {
+    min-height: 44px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   * {
-    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

@@ -7,6 +7,8 @@ named art variants, revision-checked persistence, editor acceptance and undo.
 Local stdio MCP authors pending changes through that same pipeline. The approved
 [card workbench](docs/workbench.md) places project/proposal context beside a large
 card canvas and title/rules/template inspector, with explicit before/after review.
+The [application UI implementation](docs/application-ui.md) records its shared
+styles, control states and responsive behavior separately from card-template rules.
 
 ## First-slice scope
 

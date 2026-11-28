@@ -1349,3 +1349,197 @@ test("accepting an independent agent change retains a dirty human body and art d
     await app.cleanup();
   }
 });
+
+test("refinement keeps a narrow text-spaced workbench contained", async ({ page }) => {
+  const app = await harness(page);
+  try {
+    await page.setViewportSize({ width: 320, height: 1000 });
+    await open(page, app.root);
+    const body = page.getByTestId("card-body");
+    const geometry = () =>
+      body.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const card = el.closest("article")!.getBoundingClientRect();
+        return {
+          x: box.x - card.x,
+          y: box.y - card.y,
+          width: box.width,
+          height: box.height,
+          font: getComputedStyle(el).fontSize,
+        };
+      });
+    const before = await geometry();
+    await page.addStyleTag({
+      content: `
+      :is(.app-header, .context, .canvas-toolbar, .diagnostics, .inspector),
+      :is(.app-header, .context, .canvas-toolbar, .diagnostics, .inspector) * {
+        line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important;
+      }
+      p { margin-bottom: 2em !important; }
+    `,
+    });
+    const layout = await page.evaluate(() => {
+      const header = document.querySelector(".app-header")!.getBoundingClientRect();
+      const boxes = [".brand", ".header-state"].map((selector) =>
+        document.querySelector(selector)!.getBoundingClientRect(),
+      );
+      return {
+        width: document.documentElement.scrollWidth,
+        viewport: innerWidth,
+        contained: boxes.every(
+          (box) =>
+            box.left >= header.left &&
+            box.right <= header.right &&
+            box.top >= header.top &&
+            box.bottom <= header.bottom,
+        ),
+        separate: boxes[0].right <= boxes[1].left || boxes[0].bottom <= boxes[1].top,
+      };
+    });
+    expect(layout.width).toBeLessThanOrEqual(layout.viewport);
+    expect(layout.contained).toBe(true);
+    expect(layout.separate).toBe(true);
+    expect(await geometry()).toEqual(before);
+    await expect(
+      page.getByRole("heading", { name: "Recent acceptance", exact: true }),
+    ).toBeVisible();
+    await evidence(page, "refinement-narrow-text-spacing");
+  } finally {
+    await app.cleanup();
+  }
+});
+
+test("refinement distinguishes unsubmitted drafts from saved cards and accepted history", async ({
+  page,
+}) => {
+  const app = await harness(page);
+  try {
+    await open(page, app.root);
+    await expect(page.getByTestId("draft-state")).toHaveText("Matches saved card");
+    const original = await app.saved();
+    await page.getByLabel("Rules text", { exact: true }).fill("Gain two focus.");
+    await expect(page.getByTestId("draft-state")).toHaveText("Unsubmitted draft");
+    expect(await app.saved()).toEqual(original);
+    await page.getByRole("button", { name: "Preview editor change", exact: true }).click();
+    await expect(page.getByTestId("validation-status")).toHaveAttribute("data-status", "pass");
+    expect(await app.saved()).toEqual(original);
+    await page.getByRole("button", { name: "Accept preview", exact: true }).click();
+    await expect(page.getByTestId("draft-state")).toHaveText("Matches saved card");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(
+      page.getByRole("heading", { name: "Recent acceptance", exact: true }),
+    ).toBeVisible();
+    await expect(page.locator(".history-item")).toHaveCount(1);
+    await evidence(page, "refinement-accepted-narrow");
+  } finally {
+    await app.cleanup();
+  }
+});
+
+test("refinement makes overflowing layout diagnostics keyboard accessible", async ({ page }) => {
+  const app = await harness(page);
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, app.root);
+    await page
+      .getByLabel("Card title", { exact: true })
+      .fill("An intentionally overflowing title ".repeat(30));
+    await page.getByLabel("Rules text", { exact: true }).fill("Gain one focus. ".repeat(300));
+    await page.getByRole("button", { name: "Preview editor change", exact: true }).click();
+    await expect(page.getByTestId("validation-status")).toHaveAttribute("data-status", "fail");
+    const diagnostics = page.getByRole("region", { name: "Layout checks", exact: true });
+    await diagnostics.focus();
+    await expect(diagnostics).toBeFocused();
+    expect(await diagnostics.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+    await diagnostics.press("End");
+    await expect.poll(() => diagnostics.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    await expect(page.getByRole("button", { name: "Accept preview", exact: true })).toBeDisabled();
+    await audit(page);
+  } finally {
+    await app.cleanup();
+  }
+});
+
+test("refinement gives enabled form controls visible boundaries", async ({ page }) => {
+  const app = await harness(page);
+  try {
+    await open(page, app.root);
+    const ratios = await page.getByLabel("Rules text", { exact: true }).evaluate((el) => {
+      const style = getComputedStyle(el);
+      const luminance = (color: string) => {
+        const channels = color
+          .match(/[\d.]+/g)!
+          .slice(0, 3)
+          .map(Number)
+          .map((c) => c / 255)
+          .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+        return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+      };
+      const contrast = (a: string, b: string) => {
+        const x = luminance(a),
+          y = luminance(b);
+        return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+      };
+      return {
+        boundary: contrast(style.borderTopColor, style.backgroundColor),
+        text: contrast(style.color, style.backgroundColor),
+      };
+    });
+    expect(ratios.boundary).toBeGreaterThanOrEqual(3);
+    expect(ratios.text).toBeGreaterThanOrEqual(4.5);
+  } finally {
+    await app.cleanup();
+  }
+});
+
+test("refinement explains desktop project capability before a browser bridge error", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(
+    page.getByText("Project editing is available in the desktop app.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open project", exact: true })).toBeDisabled();
+  const inspectorLink = page.getByRole("link", {
+    name: "Explore the read-only inspector",
+    exact: true,
+  });
+  await expect(inspectorLink).toHaveAttribute("href", "/inspector");
+  await expect(inspectorLink).toHaveCSS("text-decoration-line", "underline");
+  await expect(page.getByRole("alert")).toHaveCount(0);
+});
+
+test.describe("coarse pointer refinement", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test("refinement keeps primary actions and editor fields comfortable on touch", async ({
+    page,
+  }) => {
+    const app = await harness(page);
+    try {
+      await open(page, app.root);
+      expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(true);
+      const action = page.getByRole("button", { name: "Preview editor change", exact: true });
+      expect(
+        await action.evaluate((el) => el.getBoundingClientRect().height),
+      ).toBeGreaterThanOrEqual(44);
+      for (const label of ["Card title", "Rules text", "Art variant"]) {
+        const size = await page.getByLabel(label, { exact: true }).evaluate((el) => ({
+          font: parseFloat(getComputedStyle(el).fontSize),
+          height: el.getBoundingClientRect().height,
+        }));
+        expect(size.font, `${label} text size`).toBeGreaterThanOrEqual(16);
+        expect(size.height, `${label} target height`).toBeGreaterThanOrEqual(44);
+      }
+      await page.getByLabel("Rules text", { exact: true }).fill("Gain two focus.");
+      await action.click();
+      await expect(page.getByTestId("validation-status")).toHaveAttribute("data-status", "pass");
+      const accept = page.getByRole("button", { name: "Accept preview", exact: true });
+      expect(
+        await accept.evaluate((el) => el.getBoundingClientRect().height),
+      ).toBeGreaterThanOrEqual(44);
+      await evidence(page, "refinement-coarse-pointer");
+    } finally {
+      await app.cleanup();
+    }
+  });
+});
