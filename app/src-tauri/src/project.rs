@@ -726,6 +726,50 @@ mod tests {
         json!({"status":"pass","diagnostics":[],"environment":"unit test seam"})
     }
     #[test]
+    fn hard_linked_lock_cannot_truncate_an_outside_file() {
+        let fixture = Fixture::new();
+        let outside = Fixture::new();
+        let s = fixture.session();
+        let target = outside.0.join("unrelated.txt");
+        let sentinel = b"unrelated owned file must remain unchanged";
+        fs::write(&target, sentinel).unwrap();
+        let lock_path = fixture.0.join(".artificer/transaction.lock");
+        fs::hard_link(&target, &lock_path).unwrap();
+        let project_path = fixture.0.join("project.artificer.json");
+        let original = fs::read(&project_path).unwrap();
+        let recovery = s.root().unwrap().recover_lock();
+        assert_eq!(fs::read(&target).unwrap(), sentinel);
+        assert!(recovery.unwrap_err().contains("single-link"));
+        let proposal = s.propose(
+            "hard-link",
+            1,
+            "fixture-card",
+            Some("Gain one focus.".into()),
+            None,
+            "edit",
+        );
+        assert!(proposal.unwrap_err().contains("single-link"));
+        assert_eq!(fs::read(&target).unwrap(), sentinel);
+        assert_eq!(fs::read(&project_path).unwrap(), original);
+        assert!(!fixture
+            .0
+            .join(".artificer/requests/hard-link.json")
+            .exists());
+        fs::remove_file(lock_path).unwrap();
+        s.root().unwrap().recover_lock().unwrap();
+        s.propose(
+            "hard-link",
+            1,
+            "fixture-card",
+            Some("Gain one focus.".into()),
+            None,
+            "edit",
+        )
+        .unwrap();
+        assert_eq!(fs::read(&target).unwrap(), sentinel);
+        assert_eq!(fs::read(&project_path).unwrap(), original);
+    }
+    #[test]
     fn title_changes_preserve_authority_receipts_and_undo() {
         let fixture = Fixture::new();
         let mut s = fixture.session();

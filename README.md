@@ -81,7 +81,8 @@ See [synthetic dense acceptance](docs/dense-acceptance.md),
 [proposed constraint matrix](docs/constraint-matrix.md) and
 [desktop design directions](docs/design-directions.md) for the reviewed preparation
 and choices that gate broader work. All integration uses independently reviewed
-PRs with fixes and final checks.
+PRs with fixes and final checks. See the [bounded security review](docs/security-review.md)
+for findings, dependency audit results and remaining native/platform limits.
 The old prototype, its unattributed samples, bundled skills and private recovery
 history remain preserved separately and are absent from this source ancestry.
 

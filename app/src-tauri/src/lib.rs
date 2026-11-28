@@ -1,5 +1,6 @@
 #[cfg(not(unix))]
 compile_error!("This first slice requires POSIX descriptor-based filesystem access; Windows support is not implemented");
+mod bridge_build_guard;
 pub mod mcp;
 pub mod project;
 pub mod scoped_fs;

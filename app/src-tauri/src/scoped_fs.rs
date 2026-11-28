@@ -170,8 +170,9 @@ impl Root {
             &name,
             libc::O_RDWR | libc::O_CREAT | libc::O_NONBLOCK,
         )?;
-        if !file.metadata().map_err(err)?.is_file() {
-            return Err("Invalid transaction lock type".into());
+        let metadata = file.metadata().map_err(err)?;
+        if !metadata.is_file() || metadata.nlink() != 1 {
+            return Err("Transaction lock must be a regular single-link file".into());
         }
         if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } < 0 {
             return Err("Project is busy; active locks are never bypassed".into());
