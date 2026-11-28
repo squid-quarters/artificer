@@ -25,9 +25,11 @@ before implementation. Preview and validation must preserve designer intent.
 
 Preserve dirty/untracked source and existing records; inspect repository identity,
 status, remotes, refs and worktrees before source work. Work in isolation and do
-not alter unrelated projects. Use GitHub Issues for new non-trivial work. Preserve
-existing trackers and historical records. Do not deploy, change permissions, create
-credentials, or begin broad redesign without the requested direction discussion.
+not alter unrelated projects. Track live work in this repository's GitHub Issues.
+See the [backlog index](docs/backlog.md). Preserve dated historical and external
+tracker records. Do not migrate or delete trackers, rewrite historical records,
+deploy, change permissions, create credentials, or begin broad redesign without
+the requested direction discussion.
 
 Recovered OpenSpec notes describe existing conventions and planned phases.
 The old prototype and bundled skills are not included here. Inspect current

@@ -2,7 +2,7 @@
 
 Recovery and the first-slice architecture have been discussed and approved.
 The clean single-card implementation is recorded in `first-slice.md`. Broad
-redesign, tracker selection and unresolved production constraints still need
+redesign and unresolved production constraints still need
 direction; those choices are not implied by the neutral fixture.
 
 1. **Bootstrap — resolved:** owner approved the reviewed documentation-only
@@ -17,8 +17,11 @@ direction; those choices are not implied by the neutral fixture.
    and which allow named human-approved exceptions? Define widow and fit policy.
 5. **Print profile:** physical trim, bleed/safe area, DPI, units, raster/PDF,
    color and printer specifications? Existing pixel/DPI notes are inconsistent.
-6. **Tracker:** GitHub issues, Paperclip, or linked responsibilities? Preserve
-   existing records and create no duplicate execution graph before deciding.
+6. **Tracker — selected 29 November 2026:** use this repository's
+   [GitHub Issues](https://github.com/squid-quarters/artificer/issues) for live work.
+   The [backlog index](backlog.md) links registered follow-ups. Preserve dated
+   recovery evidence and external historical records; do not maintain a second
+   execution graph.
 7. **MCP scope — initial selection:** local stdio, one explicitly selected root,
    constrained pending proposals and editor acceptance. Broader libraries,
    preview/export tools and override authority remain open. No network service
