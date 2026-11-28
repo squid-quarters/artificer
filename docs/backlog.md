@@ -1,67 +1,53 @@
-# Reconciled backlog — proposals, no tracker migration
+# Backlog index — GitHub Issues
 
-## Preserved records
+The owner selected this repository's [GitHub Issues](https://github.com/squid-quarters/artificer/issues)
+as the live work tracker on 29 November 2026. Update issues for status, decisions
+and acceptance evidence; this file is an index, not a second execution backlog.
+Registering an issue does not approve unresolved product or architecture choices.
 
-GitHub: [repository issues](https://github.com/squid-quarters/artificer/issues),
-0 open and 0 closed; [PRs](https://github.com/squid-quarters/artificer/pulls),
-0 open and 0 closed at recovery. Paperclip: no dedicated Artificer project or
-feature issue; one completed administrative repository-retention cross-reference
-was found, not a feature ticket.
-Historical tasks are in the separately preserved OpenSpec archive, excluded
-from this candidate. Nothing is deleted, moved,
-closed, or duplicated into either tracker by this reconciliation.
+## Live follow-ups
 
-| Item | Origin and status | Dependency / acceptance |
+| Work | Issue | Boundary / decision still needed |
 | --- | --- | --- |
-| Recovery baseline and PR bootstrap | Reviewed documentation-only baseline published; source snapshot stays private | Bootstrap complete; subsequent reviewed PRs; preserved prototype/assets remain excluded |
-| Product and architecture confirmation | Selected architecture implemented in first slice; remaining policy pending | Resolve decisions register; retain evidence labels |
-| Tracker choice | Current user; pending | Select GitHub, Paperclip, or linked roles before creating execution tickets |
-| Foundation | Historical phase 0 archive; stack present | Current checks pass where recorded; bundle delta remains historical concern |
-| Card model and shared render path | First slice: single-card schema/DOM path; broader library pending | Confirm schema/storage/renderer; acceptance fixtures |
-| Bidirectional authoring | First slice: shared proposal/acceptance + hashes; multi-card pending | Confirm model; conflict and external-write behavior |
-| CLI | MCP stdio executable implemented; general CLI pending | Shared core; approved command and filesystem contract |
-| MCP constraint authoring | First slice: proposals/constraints/editor reports; export pending | Constraint discovery, mutation policy, structured diagnostics; sequence reconsideration pending |
-| Text fit and widow policy | First slice: body overflow + explicit fixture widow rule | Product-wide policy/overrides unresolved; actual rendered fixtures |
-| Shared symbol anchors and alternate-art exceptions | First slice: same anchor across named art variants | Cross-type fixtures and intentional geometry exceptions pending |
-| Bleed/print pipeline | Current user + earlier README export intent; absent | Resolve dimensional inconsistency and printer/output profile |
-| Special frames and templates | Current user + historical phase 5; absent | Choose first card family and frame fixtures |
-| Workbench design | A+C selected; single-card workbench/proposal review implemented | Existing constraints/authority retained; broader redesign remains scoped follow-up |
-| Regression and desktop completion | First slice: native/browser regressions; wider parity pending | Golden renders, agent/human parity; Tauri integration/build validation |
+| Real acceptance cards, text fit, widows and production constraints | [#15](https://github.com/squid-quarters/artificer/issues/15) | Region rules, severity, repairs and exceptions |
+| Multi-card model, shared rendering and bidirectional authoring | [#16](https://github.com/squid-quarters/artificer/issues/16) | Schema, storage, migration, synchronization and conflicts |
+| General CLI | [#17](https://github.com/squid-quarters/artificer/issues/17) | Commands, filesystem scope and acceptance contract |
+| MCP preview/export and broader tool scope | [#18](https://github.com/squid-quarters/artificer/issues/18) | Rendering evidence and explicit authority design |
+| Cross-type symbols and alternate-art exceptions | [#19](https://github.com/squid-quarters/artificer/issues/19) | Invariant anchors and named geometry exceptions |
+| Bleed, print pipeline and output profile | [#20](https://github.com/squid-quarters/artificer/issues/20) | Physical specification, preflight and output proof |
+| Special frames and templates | [#21](https://github.com/squid-quarters/artificer/issues/21) | First card family, owned fixtures and inheritance |
+| Workbench constraint/evidence integration | [#22](https://github.com/squid-quarters/artificer/issues/22) | Review the read-only inspector before editor integration |
+| Native parity and desktop distribution verification | [#23](https://github.com/squid-quarters/artificer/issues/23) | Coordinated scoped native tests and packaging evidence |
+| Project license and distribution notices | [#24](https://github.com/squid-quarters/artificer/issues/24) | Owner license selection and shipped dependency notices |
+| Storybook / SvelteKit compatibility | [#25](https://github.com/squid-quarters/artificer/issues/25) | Actual configured addon/story behavior |
+| Owned font/art import | [#26](https://github.com/squid-quarters/artificer/issues/26) | Formats, integrity, provenance and confinement |
+| Footer fit | [#27](https://github.com/squid-quarters/artificer/issues/27) | Explicit region/typography and rendered evidence |
 
-The original phase plan put MCP fourth. The owner approved the early end-to-end
-MCP slice; broader phase ordering remains a proposal. There are no invented issue numbers, estimates or completion claims.
+## Implemented baseline
 
-## First source slice
+The reviewed documentation bootstrap and original neutral source slice are
+published. The single-card schema and DOM render path, shared human/MCP
+proposal pipeline, revision/content-hash checks, measured title/body/symbol
+validation, explicit editor acceptance, undo and A+C workbench are implemented.
+The separate constraint inspector is a read-only sketch. See
+[first-slice boundaries](first-slice.md), [workbench](workbench.md) and
+[inspector prototype](inspector-prototype.md) for exact limits.
 
-The approved architecture is implemented for one card per project with original
-neutral fixtures. MCP proposals, actual declared-title/body/symbol validation, editor acceptance,
-revision/content-hash checks and undo are covered by native and browser tests.
-Multiple-card operations, print output, special frames, asset import and broader
-MCP preview/export remain follow-up work. Recovery counts above are historical.
+The original foundation phase and its bundle-size report are historical evidence,
+not current failing checks or new execution tickets. The early end-to-end MCP
+slice superseded the old fourth-phase ordering; broader sequencing remains open.
 
+## Preserved recovery record
 
-## Acceptance and direction preparation
+At recovery, GitHub had 0 open and 0 closed issues and PRs. Paperclip had no
+dedicated Artificer project or feature issue; one completed administrative
+repository-retention cross-reference was found. Historical tasks remain in the
+separately preserved OpenSpec archive, excluded from the public source ancestry.
+These are dated discovery facts, not current tracker counts. No historical or
+external tracker record has been deleted, closed, reassigned or rewritten.
+The live follow-ups above were registered in GitHub under the owner's later
+tracker decision. [Recovery evidence](recovery.md) retains the original record.
 
-Original synthetic dense-text cases and measured browser tests extend the existing
-single-card slice without changing its schema or acceptance authority. The
-[constraint matrix](constraint-matrix.md) and [desktop directions](design-directions.md)
-are consultation proposals. Print/special-frame, multi-card, production-policy
-and comprehensive redesign rows above remain open. No execution tickets or
-tracker migration are created by these documents.
-
-
-## Approved A+C workbench
-
-[Card workbench](workbench.md) implements the selected project/canvas/inspector
-layout, before/after proposal review and visible stale-preview handling. This
-does not resolve print profiles, production widow/repair policy, licensing,
-tracker choice or multi-card/special-frame scope.
-
-
-## Approved title slice
-
-Title editing through UI/MCP, explicit neutral-template title bounds, rejecting
-rendered overflow/overlap, before/after review and shared acceptance/undo are
-implemented. Legacy project/proposal/receipt compatibility is retained as described
-in [the title contract](first-slice.md#approved-title-authoring-extension). Footer,
-asset import, multiple-card operations, print/export and packaging remain open.
+Issues #15 to #27 cite row names from the reconciled backlog that this index
+replaced. [That revision](https://github.com/squid-quarters/artificer/blob/84be4f6b55e8b15abe1fbbd70b71a24581b23134/docs/backlog.md)
+keeps each row with its origin and status.

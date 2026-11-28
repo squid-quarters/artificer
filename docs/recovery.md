@@ -1,5 +1,9 @@
 # Recovery evidence — 12 October 2026
 
+Current tracker: the owner selected this repository's GitHub Issues on
+29 November 2026; see the [live backlog index](backlog.md) and
+[decision register](decisions.md). The dated discovery record below is preserved.
+
 ## Verified identity and preservation at initial discovery
 
 - Matching repository: [squid-quarters/artificer](https://github.com/squid-quarters/artificer).
