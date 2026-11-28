@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import DenseCard from '#lib/dense-card.svelte';
+  import UiMark from '#lib/workbench/ui-mark.svelte';
   import { measure } from '#lib/measure.ts';
   import { scrollRegion } from '#lib/workbench/scroll-region.ts';
   import type { Project, Validation } from '#lib/model.ts';
@@ -97,24 +98,24 @@
 <svelte:head><title>Artificer · read-only inspector prototype</title></svelte:head>
 <a class="skip-link" href="#inspector-main">Skip to inspector preview</a>
 <header class="app-header">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">◆</span><h1>Artificer</h1><span class="app-kind">Constraint inspector</span></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><UiMark /></span><h1>Artificer</h1><span class="app-kind">Constraint inspector</span></div>
   <span class="prototype-tag">Read-only prototype</span>
 </header>
 <div class="demo-notice" role="note">Original neutral fixture · local DOM measurements · no project opened, saved or recorded for acceptance.</div>
 <div class="workspace inspector-demo">
   <aside class="context" aria-label="Example scenarios">
-    <div class="context-section"><p class="eyebrow">Explore the inspector</p><h2>One card, six states</h2><p class="hint">Choose an example. Only this demonstration changes.</p></div>
+    <div class="context-section"><h2>One card, six states</h2><p class="hint">Choose an example. Only this demonstration changes.</p></div>
     <div class="scenario-list" role="group" aria-label="Preview scenario">
       {#each scenarios as item}<button class="scenario" class:chosen={scenario === item.id} aria-pressed={scenario === item.id} onclick={() => choose(item.id)}><strong>{item.label}</strong><small>{item.detail}</small></button>{/each}
     </div>
-    <div class="context-section scope"><p class="eyebrow">Scope stays visible</p><p>One card · inherited rules<br />Footer unchecked<br />Print unavailable</p><p class="hint">Selection and highlighting do not edit the card or its template.</p></div>
+    <div class="context-section scope"><h2>Preview scope</h2><p>One card · inherited rules<br />Footer unchecked<br />Print unavailable</p><p class="hint">Selection and highlighting do not edit the card or its template.</p></div>
   </aside>
   <main id="inspector-main" tabindex="-1" class="main-workspace">
-    <div class="canvas-toolbar"><div><p class="eyebrow">Local example proposal</p><h2>Inspect the rule beside the card</h2></div><button class="quiet small" aria-pressed={compare} onclick={() => compare = !compare}>Compare current and proposed</button></div>
+    <div class="canvas-toolbar"><div><h2>Inspect the rule beside the card</h2></div><button class="quiet small" aria-pressed={compare} onclick={() => compare = !compare}>Compare current and proposed</button></div>
     <div class="snapshot-bar"><span>demo-{scenario} · base revision 1</span><span>{scenario === 'stale' ? 'Current example: revision 2' : 'Current example: revision 1'}</span></div>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (Fixed-size preview needs focused keyboard panning.) -->
     <div class="canvas demo-canvas" role="region" aria-label="Read-only card canvas" tabindex="0" onkeydown={scrollRegion}>
-      <div class="proofs">
+      <div class="proofs" class:comparing={compare}>
         {#if compare}<section class="example-proof" aria-label="Current example card"><div class="proof-caption"><strong>Current example</strong><span>Revision {current.revision}</span></div><DenseCard card={current.cards[0]} template={current.templates[0]} {art} /></section>{/if}
         <section class="example-proof" aria-label="Frozen proposed example" data-testid="inspector-proposed">
           <div class="proof-caption"><strong>Proposed example</strong><span>Frozen base revision 1</span></div>
@@ -137,7 +138,7 @@
     </section>
   </main>
   <aside class="inspector" aria-label="Read-only constraints and evidence">
-    <div class="context-section"><p class="eyebrow">Frozen proposal snapshot</p><h2>Constraints &amp; evidence</h2><p class="hint">Template {template.id} · demo-{scenario} · base revision 1</p><details><summary>Fixture identity{fixtureHashFailed ? ' unavailable' : ''}</summary><p class="hash-label">SHA-256 of original fixture bytes</p><code class="hash" data-testid="source-fixture-hash">{fixtureHash || (fixtureHashFailed ? 'Unavailable' : 'Calculating…')}</code>{#if fixtureHashFailed}<p class="hint" role="status" data-testid="fixture-identity-error">The fixture fingerprint is unavailable. Reload this local preview to retry. The measured example snapshot is separate; no live project identity or acceptance proof is issued.</p>{/if}<p class="hash-label">Measured example snapshot · serialized in memory</p><code class="hash" data-testid="example-snapshot-hash">{reportIdentity?.snapshotHash ?? 'Not measured for this selection'}</code><p class="hint">{reportIdentity ? `demo-${reportIdentity.scenario} · base revision 1` : 'Measurement pending'}. No live project identity or acceptance proof is issued.</p></details></div>
+    <div class="context-section"><h2>Constraints &amp; evidence</h2><p class="hint">Template {template.id} · demo-{scenario} · base revision 1</p><details><summary>Fixture identity{fixtureHashFailed ? ' unavailable' : ''}</summary><p class="hash-label">SHA-256 of original fixture bytes</p><code class="hash" data-testid="source-fixture-hash">{fixtureHash || (fixtureHashFailed ? 'Unavailable' : 'Calculating…')}</code>{#if fixtureHashFailed}<p class="hint" role="status" data-testid="fixture-identity-error">The fixture fingerprint is unavailable. Reload this local preview to retry. The measured example snapshot is separate; no live project identity or acceptance proof is issued.</p>{/if}<p class="hash-label">Measured example snapshot · serialized in memory</p><code class="hash" data-testid="example-snapshot-hash">{reportIdentity?.snapshotHash ?? 'Not measured for this selection'}</code><p class="hint">{reportIdentity ? `demo-${reportIdentity.scenario} · base revision 1` : 'Measurement pending'}. No live project identity or acceptance proof is issued.</p></details></div>
     <div class="region-picker" role="group" aria-label="Inspect region">{#each ['title','body','symbol'] as id}<button aria-pressed={region === id} class:chosen={region === id} onclick={() => region = id as Region}>{id === 'title' ? 'Title' : id === 'body' ? 'Body' : 'Symbol'}</button>{/each}</div>
     <div class="region-detail"><div class="section-heading"><h3 bind:this={regionHeading} tabindex="-1">{region === 'body' ? 'Rules text' : region === 'title' ? 'Card title' : 'Shared symbol'}</h3><span class="declared-tag">Inherited</span></div>
       {#if selectedBounds}<dl><div><dt>Position</dt><dd>{selectedBounds.x}, {selectedBounds.y} logical px</dd></div><div><dt>Region</dt><dd>{selectedBounds.width} × {selectedBounds.height} logical px</dd></div></dl>{/if}
@@ -145,7 +146,7 @@
       {:else if region === 'title'}{#if template.titleRegion}<dl><div><dt>Declared type</dt><dd>Crimson Text · normal 700 · {template.titleFontPx}px</dd></div><div><dt>Line height</dt><dd>{template.titleLineHeightPx}px</dd></div><div><dt>Fit policy</dt><dd>Overflow and reserved-region overlap reject acceptance</dd></div></dl>{:else}<p class="legacy-note">No declared title bounds. Title fit is unchecked and title editing is unavailable.</p>{/if}
       {:else}<dl><div><dt>Registry entry</dt><dd>{template.symbol.id} · {template.symbol.glyph}</dd></div><div><dt>Shared anchor</dt><dd>{template.symbol.x}, {template.symbol.y} logical px</dd></div><div><dt>Named variants</dt><dd>{template.variants.map(v => v.id).join(', ')}</dd></div></dl><p class="hint">An anchor is a position, not a declared glyph bounding box. Named art variants retain this shared anchor.</p>{/if}
       <button class="quiet small" aria-pressed={highlight} onclick={() => highlight = !highlight}>{highlight ? 'Hide region highlight' : 'Show region highlight'}</button>
-      <section class="region-evidence" aria-labelledby="region-evidence-title"><p class="eyebrow">Reported evidence</p><h4 id="region-evidence-title">{scenario === 'stale' ? 'Frozen report is stale' : region === 'title' && !template.titleRegion ? 'Title not checked' : noLayout ? 'Layout not measured' : busy ? 'Measurement pending' : !report ? 'Report unavailable' : findings.length ? 'Reported finding' : 'No reported finding'}</h4>
+      <section class="region-evidence" aria-labelledby="region-evidence-title"><h4 id="region-evidence-title">{scenario === 'stale' ? 'Frozen report is stale' : region === 'title' && !template.titleRegion ? 'Title not checked' : noLayout ? 'Layout not measured' : busy ? 'Measurement pending' : !report ? 'Report unavailable' : findings.length ? 'Reported finding' : 'No reported finding'}</h4>
         {#if scenario === 'stale'}<p class="hint">Constraints shown here belong to the frozen proposal, not the current example.</p>{:else if findings.length}<ul>{#each findings as finding}<li>{finding.message}</li>{/each}</ul>{:else}<p class="hint">Region details are part of the aggregate report. No separate per-region pass is issued.</p>{/if}
       </section>
     </div>
@@ -153,34 +154,34 @@
 </div>
 
 <style>
-  .app-header {height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--panel);}
-  .brand {display:flex;align-items:center;gap:12px;}.brand h1 {margin:0;font-size:19px;font-weight:650;letter-spacing:-.6px;}
-  .brand-mark {display:grid;place-items:center;width:28px;height:34px;border:1.5px solid var(--ink);border-radius:4px;font-size:13px;transform:rotate(-7deg);}.app-kind {font-size:12px;color:var(--ink-secondary);padding-left:14px;border-left:1px solid var(--line);}
+
+
+
   .context {border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-width:0;}
   .context-section {padding:20px 18px;border-bottom:1px solid var(--line);}.context-section h2 {font-size:17px;font-weight:550;margin:8px 0;}
-  .eyebrow {font-size:10px;font-weight:650;letter-spacing:1.1px;text-transform:uppercase;color:var(--ink-secondary);margin:0 0 8px;}.hint {font-size:12px;line-height:1.7;color:var(--ink-secondary);margin:10px 0 0;}
+  .hint {font-size: var(--text-xs);line-height:1.7;color:var(--ink-secondary);margin:10px 0 0;}
   .main-workspace {display:flex;flex-direction:column;min-width:0;background:var(--canvas);}
   .canvas-toolbar {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;}.canvas-toolbar h2 {font-size:18px;line-height:1.4;margin:0;font-weight:550;}
   .snapshot-bar {margin:0 26px;}
   .canvas {overflow:auto;min-width:0;flex:1;padding:16px 26px 30px;background-image:radial-gradient(#afb4a844 .75px,transparent .75px);background-size:16px 16px;}
-  .diagnostics {padding:20px 26px;border-top:1px solid var(--line);background:var(--panel);}.diagnostics-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;}.diagnostics h2 {font-size:14px;margin:0;}
-  .validation {font-size:11px;border:1px solid var(--line);border-radius:4px;padding:5px 8px;color:var(--ink-secondary);}.validation.passing {color:#345227;background:var(--accent-soft);border-color:#c3cdb6;}.validation.failing {color:#882e24;background:#faeee9;border-color:#e5c6bc;}
-  .check-summary {display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink-secondary);}.scope-note {font-size:11px;line-height:1.7;color:var(--ink-secondary);margin:14px 0 0;}
+  .diagnostics {padding:20px 26px;border-top:1px solid var(--line);background:var(--panel);}.diagnostics-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;}.diagnostics h2 {font-size:14px;margin:0;}
+  .validation {font-size: var(--text-xs);border:1px solid var(--line);border-radius:4px;padding:5px 8px;color:var(--ink-secondary);}.validation.passing {color:var(--accent);background:var(--accent-soft);border-color:#c3cdb6;}.validation.failing {color:var(--danger);background:var(--danger-soft);border-color:var(--danger-line);}
+  .check-summary {display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size: var(--text-xs);color:var(--ink-secondary);}.scope-note {font-size: var(--text-xs);line-height:1.7;color:var(--ink-secondary);margin:14px 0 0;}
   .inspector {border-left:1px solid var(--line);background:var(--panel);min-width:0;}.section-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;}
 
-  .prototype-tag,.declared-tag {border:1px solid var(--line);border-radius:5px;padding:5px 9px;font-size:12px;color:var(--ink-secondary);white-space:nowrap;}
-  .demo-notice {padding:10px 24px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-secondary);background:var(--surface);}
+  .prototype-tag,.declared-tag {border:1px solid var(--line);border-radius:5px;padding:5px 9px;font-size: var(--text-xs);color:var(--ink-secondary);white-space:nowrap;}
+  .demo-notice {padding:10px 24px;border-bottom:1px solid var(--line);font-size: var(--text-sm);color:var(--ink-secondary);background:var(--surface);}
   .inspector-demo {display:grid;grid-template-columns:216px minmax(390px,1fr) 344px;min-height:calc(100vh - 113px);}
   .scenario-list {padding:0 12px;display:grid;gap:5px;}
   .scenario {text-align:left;padding:12px;background:transparent;border:1px solid transparent;border-radius:6px;display:grid;gap:5px;}
-  .scenario small {font-size:12px;color:var(--ink-secondary);line-height:1.5;}
-  .chosen {background:var(--accent-soft);border-color:#aebfa2;color:var(--accent);}
-  .scope {margin-top:24px;line-height:1.8;font-size:13px;}
-  .snapshot-bar {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;color:var(--ink-secondary);font-size:12px;}
+  .scenario small {font-size: var(--text-xs);color:var(--ink-secondary);line-height:1.5;}
+  .chosen {background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+  .scope {margin-top:24px;line-height:1.8;font-size: var(--text-sm);}
+  .snapshot-bar {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;color:var(--ink-secondary);font-size: var(--text-xs);}
   .demo-canvas {min-height:570px;}
-  .proofs {display:flex;gap:32px;min-width:max-content;padding:10px 4px;}
+  .proofs {display:flex;width:fit-content;margin-inline:auto;gap:32px;min-width:max-content;padding:10px 4px;}
   .example-proof {flex:0 0 auto;}
-  .proof-caption {display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:14px;color:var(--ink-secondary);}
+  .proof-caption {display:flex;justify-content:space-between;gap:12px;font-size: var(--text-xs);margin-bottom:14px;color:var(--ink-secondary);}
   .proof-caption strong {color:var(--ink);}
   .proof-paper {position:relative;width:360px;height:500px;box-shadow:0 2px 3px #27282012,0 12px 30px #27282016;}
   .font-demo :global([data-testid="card-body"]) {font-family:serif;}
@@ -193,19 +194,24 @@
   .anchor-mark span {left:-45px;}
   .local-findings {padding:0;list-style:none;display:grid;gap:12px;}
   .local-findings li {display:flex;align-items:flex-start;gap:12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;}
-  .local-findings strong {font-size:13px;}.local-findings p {font-size:13px;line-height:1.6;margin:4px 0 0;}
-  .stale-note {border-left:3px solid #af8b45;padding:10px 14px;background:#f4efe3;font-size:13px;line-height:1.6;}
+  .local-findings strong {font-size: var(--text-sm);}.local-findings p {font-size: var(--text-sm);line-height:1.6;margin:4px 0 0;}
+  .stale-note {border:1px solid #c5b18a;padding:10px 14px;background:var(--warning-soft);font-size: var(--text-sm);line-height:1.6;}
   .stale-note p {margin:5px 0;}
   .inspector h2 {font-size:19px;margin:6px 0 10px;}
-  details {font-size:12px;margin-top:18px;} summary {cursor:pointer;color:var(--ink-secondary);}
-  .hash {display:block;overflow-wrap:anywhere;font-size:11px;line-height:1.7;}
-  .hash-label {font-size:11px;color:var(--ink-secondary);margin-bottom:4px;}
+  details {font-size: var(--text-xs);margin-top:18px;} summary {cursor:pointer;color:var(--ink-secondary);}
+  .hash {display:block;overflow-wrap:anywhere;font-size: var(--text-xs);line-height:1.7;}
+  .hash-label {font-size: var(--text-xs);color:var(--ink-secondary);margin-bottom:4px;}
   .region-picker {display:flex;padding:0 22px;gap:6px;}
-  .region-picker button {flex:1;padding:8px;font-size:13px;border:1px solid var(--line);border-radius:5px;}
+  .region-picker button {flex:1;padding:8px;font-size: var(--text-sm);border:1px solid var(--line);border-radius:5px;}
   .region-detail {padding:24px 22px;}.region-detail h3 {font-size:17px;margin:0;}
-  dl {font-size:13px;margin:18px 0;}dl div {border-bottom:1px solid var(--line);padding:10px 0;}dt {color:var(--ink-secondary);font-size:12px;margin-bottom:4px;}dd {margin:0;line-height:1.6;}
-  .region-evidence {border-top:1px solid var(--line);margin-top:24px;padding-top:20px;}.region-evidence h4 {font-size:14px;margin:8px 0;}.region-evidence ul {padding-left:18px;font-size:13px;line-height:1.7;}
-  .legacy-note {padding:12px;background:var(--surface);line-height:1.7;font-size:13px;}
+  dl {font-size: var(--text-sm);margin:18px 0;}dl div {border-bottom:1px solid var(--line);padding:10px 0;}dt {color:var(--ink-secondary);font-size: var(--text-xs);margin-bottom:4px;}dd {margin:0;line-height:1.6;}
+  .region-evidence {border-top:1px solid var(--line);margin-top:24px;padding-top:20px;}.region-evidence h4 {font-size:14px;margin:8px 0;}.region-evidence ul {padding-left:18px;font-size: var(--text-sm);line-height:1.7;}
+  .legacy-note {padding:12px;background:var(--surface);line-height:1.7;font-size: var(--text-sm);}
   @media(max-width:1050px) {.inspector-demo {grid-template-columns:200px minmax(0,1fr);}.inspector {grid-column:1/-1;border-top:1px solid var(--line);}.region-detail {max-width:650px;}}
-  @media(max-width:650px) {.app-header {height:auto;min-height:64px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;}.inspector-demo {display:block;}.scenario-list {grid-template-columns:1fr 1fr;}.scope {margin-top:12px;}.canvas-toolbar {align-items:flex-start;gap:14px;flex-direction:column;}.main-workspace {padding:18px 14px;}.demo-notice {padding:10px 16px;}.app-kind {display:none;}}
+  @media(max-width:650px) {.app-header {padding-top:12px;padding-bottom:12px;}.inspector-demo {display:block;}.scenario-list {grid-template-columns:1fr 1fr;}.scope {margin-top:12px;}.canvas-toolbar {align-items:flex-start;gap:14px;flex-direction:column;}.main-workspace {padding:18px 14px;}.demo-notice {padding:10px 16px;}.app-kind {display:none;}}
+  .proofs.comparing {margin-inline:0;}
+  .region-picker .chosen {border-color:var(--accent);}
+  .canvas-toolbar > button {max-width:100%;}
+  .local-findings li > div {min-width:0;overflow-wrap:anywhere;}
+  @media(max-width:650px) {.scenario-list {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.canvas-toolbar {padding-inline:12px;}.diagnostics {padding-inline:16px;}}
 </style>

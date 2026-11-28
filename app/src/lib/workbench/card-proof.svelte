@@ -13,7 +13,7 @@
 </section>
 <style>
   .proof { flex: 0 0 auto; width: max-content; }
-  .proof-label { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; color: var(--ink-secondary); font-size: 12px; }
+  .proof-label { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; color: var(--ink-secondary); font-size: var(--text-xs); }
   .proof-label strong { color: var(--ink); font-weight: 600; }
   .paper { box-shadow: 0 2px 3px #27282012, 0 12px 30px #27282016; }
 </style>
