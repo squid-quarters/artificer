@@ -1,5 +1,9 @@
 # Artificer contribution instructions
 
+Read the [adopted common review and integration rules](https://github.com/squid-quarters/.github/blob/9efdabfe3ffe356c9bd82f7f8ef0a71ef0531b7b/REVIEW.md) before working on changes. Apply the local rules below.
+
+This project uses the common tier.
+
 ## Scope and truth
 
 Read `README.md` and all files in `docs/` before proposing implementation.
@@ -21,8 +25,8 @@ before implementation. Preview and validation must preserve designer intent.
 
 Preserve dirty/untracked source and existing records; inspect repository identity,
 status, remotes, refs and worktrees before source work. Work in isolation and do
-not alter unrelated projects. Tracker choice remains open. Do not migrate/delete
-trackers, rewrite historical records, deploy, change permissions, create
+not alter unrelated projects. Use GitHub Issues for new non-trivial work. Preserve
+existing trackers and historical records. Do not deploy, change permissions, create
 credentials, or begin broad redesign without the requested direction discussion.
 
 Recovered OpenSpec notes describe existing conventions and planned phases.
@@ -64,23 +68,18 @@ dependency upgrades and the architecture in `docs/first-slice.md` are approved.
 Larger library/service alternatives and expanding filesystem or MCP authority
 require explicit design.
 
-All subsequent integration, including documentation/design, must use a scoped PR
-with substantive independent adversarial review. Review the actual complete
-patch and relevant evidence; challenge feature claims, authority and preservation.
-Fix findings and recheck the final diff. Standing scoped-merge approval does not
-resolve missing product decisions or authorize deployment.
+For documentation changes, check relative links, Markdown formatting, the
+full-tree publication allowlist and Git ancestry. See [publication rules](docs/publication.md).
+Do not add tests that merely mirror prose. Old recovery checks in
+`docs/verification.md` describe the preserved prototype.
 
-For documentation changes, check relative links, Markdown formatting, full-tree
-publication scope, and Git ancestry. Do not add tests that merely mirror prose.
-Use the source commands in `README.md`; old recovery checks in
-`docs/verification.md` describe the preserved prototype. For executable changes,
-run native regressions,
-actual browser/MCP acceptance, publication-tree/ancestry checks and independent
-adversarial review. Do not accept mock width estimates as text-fit evidence.
-Documentation-only process changes require independent review, link/format and
-publication/ancestry checks; they do not authorize native input or require a
-repeat of completed source suites. Preserve incident evidence outside the public
-tree and keep verified, failed and unverified outcomes distinct.
+In addition to the all-commit gate, run change-specific manual acceptance for
+executable changes. Use the source commands in `README.md` to run native
+regressions, browser/MCP acceptance, and publication-tree and ancestry checks.
+Use actual text-fit evidence. Reserve native input for an authorized foreground
+slot. Documentation-only changes require the documentation and publication
+checks above and the full commit gate. Preserve incident evidence outside the
+public tree and distinguish verified, failed and unverified outcomes.
 
 ## Full local commit gate
 
