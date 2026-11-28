@@ -47,3 +47,7 @@ These are dated discovery facts, not current tracker counts. No historical or
 external tracker record has been deleted, closed, reassigned or rewritten.
 The live follow-ups above were registered in GitHub under the owner's later
 tracker decision. [Recovery evidence](recovery.md) retains the original record.
+
+Issues #15 to #27 cite row names from the reconciled backlog that this index
+replaced. [That revision](https://github.com/squid-quarters/artificer/blob/84be4f6b55e8b15abe1fbbd70b71a24581b23134/docs/backlog.md)
+keeps each row with its origin and status.
